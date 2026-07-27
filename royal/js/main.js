@@ -537,7 +537,7 @@ function initReservationPage() {
             return;
         }
 
-        const businessNumber = '+8801311080194';
+        const businessNumber = '+8801771241722';
         const message = `👑 *Peshwari Tales - New Reservation* 👑%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Guests:* ${encodeURIComponent(guests)}%0A*Date/Time:* ${encodeURIComponent(dateTime)}%0A*Seating Zone:* ${encodeURIComponent(selectedZone)}`;
         window.open(`https://wa.me/${businessNumber.replace(/[^0-9]/g, '')}?text=${message}`, '_blank');
     });
@@ -656,7 +656,7 @@ function initCheckoutPage() {
             return;
         }
 
-        const businessNumber = '+8801311080194';
+        const businessNumber = '+8801771241722';
         const message = buildWhatsAppMessage(customerDetails, 'Cash on Delivery', subtotal, tax, total);
         window.open(`https://wa.me/${businessNumber.replace(/[^0-9]/g, '')}?text=${message}`, '_blank');
         localStorage.removeItem(CART_KEY);
@@ -885,7 +885,7 @@ function initOnlinePaymentPage() {
             sessionStorage.setItem('royalOnlinePaymentUnlocked', 'true');
             syncPaymentLockState();
 
-            const businessNumber = '+8801311080194';
+            const businessNumber = '+8801771241722';
             const customerDetails = storedCustomer || { name: 'Not provided', phone: 'Not provided', address: 'Not provided' };
             const message = `👑 *Peshwari Tales - Online Payment Confirmation* 👑%0A-----------------------------------------%0A👤 *Customer Name:* ${encodeURIComponent(customerDetails.name || 'Not provided')}%0A📞 *Phone:* ${encodeURIComponent(customerDetails.phone || 'Not provided')}%0A📍 *Delivery Address:* ${encodeURIComponent(customerDetails.address || 'Not provided')}%0A💵 *Total Amount:* ${encodeURIComponent(formatCurrency(total))}%0A💳 *Paid Via:* ${encodeURIComponent(selectedProvider)}%0A🆔 *Customer Account/Txn ID:* ${encodeURIComponent(customerInfo)}%0A-----------------------------------------%0A*Please verify the payment and confirm my order!*`;
             window.open(`https://wa.me/${businessNumber.replace(/[^0-9]/g, '')}?text=${message}`, '_blank', 'noopener,noreferrer');
